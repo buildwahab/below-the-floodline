@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Below the Floodline</title>
+<meta name="theme-color" content="#061417">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23061f25'/%3E%3Cpath d='M11 33L32 12L53 33M32 13V40M10 43H54M10 51H54' stroke='%23ffb546' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+<style>/* STYLE */</style>
+</head>
+<body class="boot">
+<canvas id="game" tabindex="0" aria-label="North Quay station in flood, a first-person exploration game"></canvas>
+<img id="cover" aria-hidden="true" alt="" src="<!-- COVER -->">
+<main id="ui" data-mode="title">
+  <div id="shade"></div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <path id="letters" d="M1 2H53V19H21V46H47V62H21V102H1Z M62 2H82V85H111V102H62Z
+            M143 1C162 1 172 10 172 30V74C172 94 162 103 143 103S114 94 114 74V30C114 10 124 1 143 1Z M143 18C137 18 134 21 134 30V74C134 83 137 86 143 86S152 83 152 74V30C152 21 149 18 143 18Z
+            M210 1C229 1 239 10 239 30V74C239 94 229 103 210 103S181 94 181 74V30C181 10 191 1 210 1Z M210 18C204 18 201 21 201 30V74C201 83 204 86 210 86S219 83 219 74V30C219 21 216 18 210 18Z
+            M250 2H278Q309 2 309 31V73Q309 102 278 102H250Z M270 19V85H278Q289 85 289 73V31Q289 19 278 19Z
+            M320 2H340V85H370V102H320Z M379 2H399V102H379Z M411 2H432L454 61V2H472V102H452L429 44V102H411Z
+            M484 2H539V19H504V43H533V60H504V85H539V102H484Z" fill-rule="evenodd"/>
+          <clipPath id="top"><rect x="0" y="0" width="550" height="78"/></clipPath>
+          <clipPath id="bottom"><rect x="0" y="81" width="550" height="24"/></clipPath>
+          <g id="floodlineMark">
+            <use href="#letters" fill="#f4f0df" clip-path="url(#top)"/>
+            <use href="#letters" fill="#b9e1dc" clip-path="url(#bottom)" transform="translate(3 0)"/>
+          </g>
+        </defs>
+  </svg>
+  <section class="title" id="title">
+    <h1 aria-label="Below the Floodline">
+      <span>BELOW THE</span>
+      <svg viewBox="0 0 567 105" aria-hidden="true"><use href="#floodlineMark"/></svg>
+    </h1>
+    <div id="loading" role="status"><i></i><span id="loadingText">Opening North Quay</span></div>
+    <div class="actions">
+      <button class="primary" id="begin"><b>Enter station</b><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M3 17L16 4M4 4H16V16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></button>
+      <button id="new" hidden>New game</button>
+      <button id="how">Controls</button>
+    </div>
+  </section>
+  <section id="hud" hidden>
+    <div id="brief" aria-live="polite"><em id="location">NORTH QUAY &nbsp; / &nbsp; 06</em><strong id="goal"></strong><div id="toast" role="status"></div></div>
+    <div id="dot"></div>
+    <div id="hint"></div>
+    <div id="tips" class="desktop"></div>
+    <button id="pause" aria-label="Pause game"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke="currentColor" stroke-width="4" /></svg></button>
+    <div id="touch">
+      <div id="pad"><div id="thumb"></div></div>
+      <button id="light" aria-label="Flashlight"><svg viewBox="0 0 32 32"><path d="M4 21L15 10V6L19 2 30 13 26 17H22L11 28Z M15 10L22 17 M17 5L27 15" stroke="currentColor" stroke-width="2.3" fill="none"/></svg></button>
+      <button id="jump">Jump</button>
+      <button id="use">Use</button>
+    </div>
+  </section>
+  <section id="panel" hidden>
+    <div id="panelText"><em>Drainage &nbsp; / &nbsp; Pump 06</em><p id="panelGoal">Connect the inlet to the outlet</p></div>
+    <div class="panelBottom"><span id="panelHint"></span><button id="leave">Back</button></div>
+  </section>
+  <section id="settings" role="dialog" aria-label="Game controls" hidden>
+    <em>North Quay &nbsp; / &nbsp; Platform 06</em>
+    <h2 id="menuHeading">Paused</h2>
+    <dl class="desktop">
+      <dt>Move &nbsp; / &nbsp; Run</dt><dd>W A S D &nbsp; / &nbsp; Shift</dd>
+      <dt>Look</dt><dd>Mouse, drag or arrows</dd>
+      <dt>Jump &nbsp; / &nbsp; Use</dt><dd>Space &nbsp; / &nbsp; E</dd>
+      <dt>Flashlight &nbsp; / &nbsp; Hide HUD</dt><dd>F &nbsp; / &nbsp; H</dd>
+      <dt>Return to checkpoint</dt><dd>R</dd>
+      <dt>Pause</dt><dd>P &nbsp; / &nbsp; Esc</dd>
+    </dl>
+    <p class="touchOnly">Move with the left stick. Drag on the right to look. Tap a pipe to turn it. Landscape works best.</p>
+    <label>Graphics <select id="quality"><option value="auto">Adaptive</option><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">High</option></select></label>
+    <label>Look sensitivity <input id="sensitivity" type="range" min="0.35" max="2" step="0.05" value="1"></label>
+    <label>Sound effects <span class="desktop">M</span><input id="sound" type="checkbox"></label>
+    <label>Reduce motion <input id="motion" type="checkbox"></label>
+    <div class="actions"><button id="back" class="primary">Resume</button><button id="recall">Checkpoint</button><button id="quit">Title</button></div>
+  </section>
+  <section id="finish" hidden>
+    <h2 aria-label="Above the floodline">
+      <span>ABOVE THE</span>
+      <svg viewBox="0 0 567 105" aria-hidden="true"><use href="#floodlineMark"/></svg>
+    </h2>
+    <p id="result"></p>
+    <button class="primary" id="replay">Play again <span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M3 17L16 4M4 4H16V16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></button>
+  </section>
+</main>
+<aside id="recovery" hidden role="alert">
+  <div>
+    <em>North Quay &nbsp; / &nbsp; Platform 06</em>
+    <h2>Graphics paused</h2>
+    <p>Waiting for the display to recover. If it stays here, reload to return to your last saved checkpoint.</p>
+    <button class="primary" id="reload">Reload game</button>
+  </div>
+</aside>
+<script>/* GAME */</script>
+</body>
+</html>

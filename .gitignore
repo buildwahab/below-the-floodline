@@ -1,0 +1,15 @@
+node_modules/
+capture/
+test-results/
+.DS_Store
+*.log
+bake-work/
+__pycache__/
+release/
+.vercel/
+.env
+.env.*
+*.mp4
+*.f32le
+*.wav
+*.zip
